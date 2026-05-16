@@ -1,0 +1,33 @@
+﻿import pytest
+from utils.api_helper import create_item, get_exact_item
+
+
+@pytest.fixture(scope="session")
+def created_item_details():
+    """
+    Create an item before tests and return its details.
+    """
+    item_number = "TEST-234"
+    item_desc = "Automated TEST234"
+
+    # Create item
+    status, response_json = create_item(item_number, item_desc)
+    assert status == 200, f"CreateItem failed with status {status}"
+
+    expected_message = "Item created successfully."
+    actual_message = (
+        response_json.get("message")
+        or response_json.get("Message")
+        or str(response_json)
+    )
+    assert expected_message in actual_message
+
+    # Get itemKey
+    exact_item = get_exact_item(item_number=item_number, item_desc=item_desc)
+    assert exact_item is not None, "Created item not found in list"
+
+    return {
+        "itemNumber": item_number,
+        "itemDesc": item_desc,
+        "itemKey": exact_item["itemKey"]
+    }

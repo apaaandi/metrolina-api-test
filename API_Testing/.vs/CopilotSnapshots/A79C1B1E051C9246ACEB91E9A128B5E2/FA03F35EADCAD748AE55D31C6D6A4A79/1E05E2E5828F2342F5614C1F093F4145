@@ -1,0 +1,8 @@
+﻿from utils.api_helper import get_item_list
+status, data = get_item_list()
+print(f"Status: {status}")
+if isinstance(data, list) and len(data) > 0:
+	print(f"Sample item: {data[0]}")
+	print(f"All keys in first item: {list(data[0].keys())}")
+else:
+	print(f"Data: {data}")
